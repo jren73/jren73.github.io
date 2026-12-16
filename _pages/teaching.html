@@ -1,12 +1,14 @@
 ---
-layout: archive
+layout: single
 title: "Teaching"
 permalink: /teaching/
 author_profile: true
 ---
 
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+{% assign courses = site.teaching | sort: "order" %}
+{% for course in courses %}
+  <section>
+    <h2 id="{{ course.title | slugify }}">{{ course.title }} <span class="text-nowrap">({{ course.number }})</span></h2>
+    {{ course.content }}
+  </section>
 {% endfor %}

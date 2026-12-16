@@ -26,14 +26,14 @@
       </div>
     {% endif %}
 
-    {% if post.paperurl %}
-    <p class="archive__item-excerpt" itemprop="description"><a href="{{ post.paperurl }}" rel="paperurl"><b>{{ title }}</b></a> <br />
-    {{ post.authors }} <br /> In <i>{{ post.venue}} </i></p>
-
-    {% else %}
-    <p class="archive__item-excerpt" itemprop="description"><b>{{ title }}</b><br />
-      {{ post.authors }} <br /> In <i>{{ post.venue}} </i> (to appear)</p>
-    {% endif %}
+    <p class="archive__item-excerpt" itemprop="description">
+      {% if post.paperurl %}<a href="{{ post.paperurl | escape }}"><b>{{ title }}</b></a>{% else %}<b>{{ title }}</b>{% endif %}<br>
+      {{ post.authors }}<br>
+      {% if post.preprint %}Preprint, {% else %}In {% endif %}<i>{{ post.venue | remove_first: "In " }}</i>{% unless post.paperurl %} (to appear){% endunless %}
+      {% for resource in post.resources %}
+        <span class="paper-link">[<a href="{{ resource[1] | escape }}">{{ resource[0] | escape }}</a>]</span>
+      {% endfor %}
+    </p>
 
   </article>
 </div>
