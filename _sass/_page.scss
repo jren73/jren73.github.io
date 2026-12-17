@@ -105,25 +105,6 @@
     font-size: $type-size-6;
   }
 
-  .research-support {
-    font-size: 0.9375rem;
-
-    @include breakpoint($medium) {
-      font-size: 0.889rem;
-    }
-
-    h2 {
-      margin: 1.8em 0 0.45em;
-      padding: 0;
-      border: 0;
-      font-size: 1rem;
-    }
-
-    p, ul { margin: 0 0 0.65em; }
-    ul { padding-left: 1.3em; }
-    li { margin-bottom: 0.1em; }
-  }
-
   /* blockquote citations */
   blockquote + .small {
     margin-top: -1.5em;
